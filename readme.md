@@ -112,8 +112,8 @@ Présentez les résultats obtenus sur *le même jeu de validation* afin que la c
 |---|---|---:|---:|---:|---:|
 | Régression logistique — baseline | 0.3897 | 0.4699 | 0.3353 | 0.7847 | 0.6470 |
 | Modèle 2 | 0.3689 | 0.4661 | 0.3274 | 0.8089 | 0.6454 |
-| Modèle 3 | 0.3931 | 0.3419 | 0.7731 | 0.4741 | 0.6447 |
-| Modèle final | 0.3931 | 0.3419 | 0.7731 | 0.4741 | 0.6447 |
+| Modèle 3 | 0.3931 | 0.4741 | 0.7731 | 0.7731 | 0.6447 |
+| Modèle final | 0.3931 | 0.4741 | 0.7731 | 0.7731 | 0.6447 |
 
 *Seuil de décision retenu :*
 *0.3931*
