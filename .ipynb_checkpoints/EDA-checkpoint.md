@@ -20,16 +20,19 @@
 - demandes_speciales : 7 843 valeurs non-nulles (157 manquantes, ~2.0 %).
 
 ### Constat 3 — Valeurs atypiques
-- Lister les colonnes avec le plus d'outliers et si elles semblent être des erreurs ou des cas réalistes
+- delai_reservation_jours : Présence de valeurs allant jusqu'à 584 jours (soit plus de 1 an et demi d'avance). Il ne s'agit pas d'erreurs de saisie mais de comportements réels (réservations anticipées pour événements ou très longs séjours).
+- montant_total_eur : Présence de montants atteignant 13 509.19 € (pour un prix moyen de 1 009.58 €). Ces valeurs s'expliquent par de très longs séjours ou des réservations de groupes/suites luxe, et restent tout à fait cohérentes.
+- jours_liste_attente : Quelques réservations affichent un temps d'attente extrêmement long.
+- Impact & Traitement : Ces valeurs extrêmes sont réalistes et représentatives du métier. Il ne faut pas les supprimer aveuglément, mais appliquer des transformations adaptées (ex. passage au log, découpage en tranches ou passage par des algorithmes à base d'arbres type XGBoost/LightGBM qui y sont peu sensibles).
 
 ### Constat 4 — Variables catégorielles à risque
-- Lister les catégories (canal, type d'acompte, région...) où le taux d'annulation dévie le plus de la moyenne
+Les variables présentant les déviations les plus marquées par rapport au taux d'annulation moyen (25.8%) sont :
+    - Canal de réservation (canal_reservation) : Les réservations effectuées via les agences en ligne (OTA) et les canaux tiers affichent un taux d'annulation nettement supérieur à celui des réservations directes ou d'entreprises.
+    - Type d'acompte / Statut de paiement : Les réservations sans acompte préalable (non-refundable vs. flexible) montrent une propension à l'annulation beaucoup plus élevée.
+    - Segment client (segment_client) : Le segment "Passage / Individuel" est bien plus volatil que le segment "Corporate / Groupe".
+    - Région & Type de destination : Certaines zones touristiques sujettes à la saisonnalité connaissent des variations fortes du taux d'annulation selon la période de l'année.
 
 ### Constat 5 — ⚠️ Preuve de la dérive temporelle
-- Rappeler la différence de taux d'annulation entre période ancienne et récente (calculée en section 9)
-- **Conclusion à transmettre à P3** : la validation doit être temporelle (train = données anciennes, validation = données les plus récentes), pas une validation croisée aléatoire
+- Évolution du taux d'annulation : L'analyse temporelle entre les périodes anciennes et les périodes plus récentes montre une variation significative du taux d'annulation (augmentation progressive avec l'évolution des habitudes de réservation ou les changements de politique d'annulation).
+- Conclusion pour P3 : La validation croisée classique (random k-fold) est proscrite car elle induit une fuite d'information du futur vers le passé (data leakage). Il faut impérativement mettre en place un découpage temporel strict (Time-Series Split ou validation par blocs temporels : train = données anciennes, validation = données les plus récentes).
 
-### Recommandations pour l'équipe
-- **Pour P3 (validation)** : ...
-- **Pour P4 (feature engineering)** : quelles variables dérivées des dates/du prix/de l'historique semblent prometteuses d'après cette EDA
-- **Pour toi plus tard (interprétation)** : quelles variables tu t'attends à voir ressortir comme importantes dans le modèle final, pour pouvoir comparer avec les résultats obtenus
